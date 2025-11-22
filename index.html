@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузка файлов</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Загрузка файла на сервер</h1>
+        
+        <?php if (isset($_GET['error'])): ?>
+            <div class="error">
+                <?php 
+                $errors = [
+                    'empty_name' => 'Поле имени файла не может быть пустым!',
+                    'no_file' => 'Файл не был передан на сервер!',
+                    'upload_error' => 'Ошибка при загрузке файла!'
+                ];
+                echo $errors[$_GET['error']] ?? 'Произошла ошибка!';
+                ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="upload.php" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="file_name">Под каким именем сохранить файл на сервере:</label>
+                <input type="text" id="file_name" name="file_name" 
+                       placeholder="Введите имя файла (например: document.txt)" 
+                       value="<?php echo isset($_GET['saved_name']) ? htmlspecialchars($_GET['saved_name']) : ''; ?>">
+            </div>
+            
+            <div class="form-group">
+                <label for="content">Выберите файл:</label>
+                <input type="file" id="content" name="content" required>
+            </div>
+            
+            <button type="submit">Загрузить файл</button>
+        </form>
+    </div>
+</body>
+</html>
